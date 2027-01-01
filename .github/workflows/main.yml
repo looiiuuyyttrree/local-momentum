@@ -21,10 +21,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Gradle 9.2
+      - name: Set up Gradle 9.9.4
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: "9.2.0"
+          gradle-version: "9.9.4"
 
       - name: Build mod
         run: gradle build
