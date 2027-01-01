@@ -2,14 +2,8 @@
   "schemaVersion": 1,
   "id": "local_momentum",
   "version": "${version}",
-  "name": "Local Momentum Ramp",
-  "description": "A single-player momentum ramp toggled with K.",
-  "environment": "client",
-  "entrypoints": {
-    "client": [
-      "example.localmomentum.LocalMomentumClient"
-    ]
-  },
+  "name": "Local Momentum",
+  "environment": "*",
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
