@@ -2,11 +2,11 @@ plugins {
     id "net.fabricmc.fabric-loom-remap" version "1.14.6"
 }
 
-version = project.mod_version
-group = project.maven_group
+version = "1.0.0"
+group = "example.localmomentum"
 
 base {
-    archivesName = project.archives_base_name
+    archivesName = "local-momentum"
 }
 
 repositories {
@@ -14,11 +14,11 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:1.21.11"
     mappings loom.officialMojangMappings()
 
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "net.fabricmc:fabric-loader:0.18.1"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.1+1.21.11"
 }
 
 processResources {
