@@ -65,8 +65,15 @@ jobs:
           cat gradle.properties
 
 
-      - name: Build mod
-        run: gradle build
+           - name: Build mod
+        run: >-
+          gradle build
+          -Pmod_version=1.0.0
+          -Pmaven_group=example.localmomentum
+          -Parchives_base_name=local-momentum
+          -Pminecraft_version=1.21.11
+          -Ploader_version=0.18.1
+          -Pfabric_api_version=0.141.1+1.21.11
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
