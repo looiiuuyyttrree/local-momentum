@@ -26,6 +26,23 @@ jobs:
         with:
           gradle-version: "9.9.4"
 
+            - name: Create Gradle settings
+        run: |
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  maven {
+                      url = "https://maven.fabricmc.net/"
+                  }
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+
+          rootProject.name = "local-momentum"
+          EOF
+
+
       - name: Build mod
         run: gradle build
 
