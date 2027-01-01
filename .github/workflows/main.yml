@@ -13,18 +13,44 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Gradle 9.9.4
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "9.9.4"
+          cache-provider: basic
+
+      - name: Create and verify root Gradle settings
+        shell: bash
+        run: |
+          rm -f settings.gradle.kts
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  maven {
+                      url = "https://maven.fabricmc.net/"
+                  }
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+
+          rootProject.name = "local-momentum"
+          EOF
+
+          echo "Settings file created at:"
+          pwd
+          echo "Contents:"
+          cat settings.gradle
+          echo "Root project files:"
+          ls -la
 
       - name: Build mod
         run: gradle build
